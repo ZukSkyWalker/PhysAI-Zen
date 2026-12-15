@@ -4,78 +4,32 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  
-  <title>{% if page.title %}{{ page.title | escape }} - {{ site.title | escape }}{% else %}{{ site.title | escape }}{% endif %}</title>
+  <meta name="color-scheme" content="dark">
+
+  <title>{% if page.title %}{{ page.title | escape }} — {{ site.title | escape }}{% else %}{{ site.title | escape }}{% endif %}</title>
   <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 | escape }}">
-  
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" crossorigin="anonymous">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
-  
-  <!-- MathJax for LaTeX support. The settings must stand before the script that loads MathJax. -->
-  <script>
-    MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
-        displayMath: [['$$', '$$'], ['\\[', '\\]']],
-        processEscapes: true,
-        processEnvironments: true
-      },
-      options: {
-        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
-      }
-    };
-  </script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-  
-  <!-- Syntax highlighting - Dark theme -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-  <script>hljs.highlightAll();</script>
-  
-  <!-- Mermaid for flowcharts -->
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
-  <script>
-    // Convert code blocks with language-mermaid to mermaid divs
-    document.addEventListener('DOMContentLoaded', function() {
-      document.querySelectorAll('pre code.language-mermaid').forEach(function(code) {
-        const pre = code.parentElement;
-        const div = document.createElement('div');
-        div.className = 'mermaid';
-        div.textContent = code.textContent;
-        pre.parentElement.replaceChild(div, pre);
-      });
-      
-      // Initialize Mermaid
-      mermaid.initialize({ 
-        startOnLoad: true,
-        theme: 'dark',
-        themeVariables: {
-          primaryColor: '#4a9eff',
-          primaryTextColor: '#e8e6e3',
-          primaryBorderColor: '#4a9eff',
-          lineColor: '#00d4ff',
-          secondaryColor: '#1a1a1a',
-          tertiaryColor: '#2a2a2a',
-          background: '#0a0a0a',
-          mainBkg: '#1a1a1a',
-          secondBkg: '#2a2a2a',
-          textColor: '#e8e6e3',
-          border1: '#4a9eff',
-          border2: '#00d4ff',
-          fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif'
-        }
-      });
-    });
-  </script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" crossorigin="anonymous"></script>
+  <script defer src="{{ '/assets/js/site.js' | relative_url }}"></script>
 </head>
 
 <body>
   <header class="site-header">
-    <div class="wrapper">
+    <div class="wrapper site-header-inner">
       <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
-      <nav class="site-nav">
+      <nav class="site-nav" aria-label="Primary">
         <a href="{{ '/' | relative_url }}">Home</a>
-        <a href="https://github.com/{{ site.github_username }}" target="_blank">GitHub</a>
+        <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
   </header>
@@ -88,11 +42,10 @@
 
   <footer class="site-footer">
     <div class="wrapper">
-      <p>{{ site.description }}</p>
-      <p>&copy; {{ 'now' | date: "%Y" }} {{ site.author }}. All rights reserved.</p>
-      <p style="font-size: 12px; margin-top: 10px; color: #4a9eff;">May the Force be with you. Always.</p>
+      <p class="site-footer-tagline">{{ site.description }}</p>
+      <p class="site-footer-copy">&copy; {{ 'now' | date: "%Y" }} {{ site.author }}. All rights reserved.</p>
+      <p class="site-footer-signoff">May the Force be with you. Always.</p>
     </div>
   </footer>
 </body>
 </html>
-
