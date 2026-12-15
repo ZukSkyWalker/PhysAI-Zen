@@ -1,0 +1,630 @@
+<section class="pmap" data-proof-map>
+  <div class="pmap-toolbar">
+    <div class="pmap-legend" aria-label="Status legend">
+      <span class="pmap-legend__item">
+        <span class="pmap-dot pmap-dot--confirmed" aria-hidden="true"></span>
+        <span>Kernel confirmed (3 axioms)</span>
+      </span>
+      <span class="pmap-legend__item">
+        <span class="pmap-dot pmap-dot--definition" aria-hidden="true"></span>
+        <span>Obstruction discovery</span>
+      </span>
+      <span class="pmap-legend__item">
+        <span class="pmap-dot pmap-dot--claim" aria-hidden="true"></span>
+        <span>Claim (<code>native_decide</code>)</span>
+      </span>
+      <span class="pmap-legend__item">
+        <span class="pmap-dot pmap-dot--open" aria-hidden="true"></span>
+        <span>Open frontier</span>
+      </span>
+    </div>
+    <p class="pmap-hint">Click any node to trace its dependency chain and inspect its Lean 4 statement</p>
+  </div>
+
+  <div class="pmap-canvas-wrap">
+    <svg class="pmap-svg" viewBox="0 0 984 764" role="img" aria-label="Langton's ant three black cells proof dependency map">
+      <defs>
+        <marker id="pmap-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="currentColor"/>
+        </marker>
+      </defs>
+
+      <!-- Act band hairlines -->
+      <g class="pmap-bands" aria-hidden="true">
+        <line x1="16" y1="131" x2="968" y2="131" class="pmap-band-line"/>
+        <line x1="16" y1="257" x2="968" y2="257" class="pmap-band-line"/>
+        <line x1="16" y1="383" x2="968" y2="383" class="pmap-band-line"/>
+        <line x1="16" y1="509" x2="968" y2="509" class="pmap-band-line"/>
+        <line x1="16" y1="635" x2="968" y2="635" class="pmap-band-line"/>
+
+        <text x="16" y="61" class="pmap-act-num">ACT 0</text>
+        <text x="16" y="77" class="pmap-act-name">FOUNDATIONS</text>
+
+        <text x="16" y="187" class="pmap-act-num">ACT 1</text>
+        <text x="16" y="203" class="pmap-act-name">0 CELLS &amp; GUARDS</text>
+
+        <text x="16" y="313" class="pmap-act-num">ACT 2</text>
+        <text x="16" y="329" class="pmap-act-name">1–2 CELLS &amp; LANE</text>
+
+        <text x="16" y="439" class="pmap-act-num">ACT 3</text>
+        <text x="16" y="455" class="pmap-act-name">REPAIR &amp; KERNEL</text>
+
+        <text x="16" y="565" class="pmap-act-num">ACT 4</text>
+        <text x="16" y="581" class="pmap-act-name">CHECKS &amp; JUDGE</text>
+
+        <text x="16" y="694" class="pmap-act-num">ACT 5</text>
+        <text x="16" y="710" class="pmap-act-name">FRONTIER</text>
+      </g>
+
+      <!-- Directed proof dependency edges -->
+      <g class="pmap-edges">
+        <!-- 1 -> 2 -->
+        <path class="pmap-edge" data-from="statement" data-to="highway-lemma"
+              d="M 536 68 L 601 68" marker-end="url(#pmap-arrow)"/>
+        <!-- 1 -> 10 (trusted statement rail) -->
+        <path class="pmap-edge pmap-edge--dashed" data-from="statement" data-to="comparator"
+              d="M 196 68 L 164 68 Q 154 68 154 78 L 154 562 Q 154 572 164 572 L 193 572"
+              marker-end="url(#pmap-arrow)"/>
+        <text x="145" y="322" class="pmap-edge-label" transform="rotate(-90 145 322)" text-anchor="middle">trusted statement only</text>
+
+        <!-- 2 -> 3 -->
+        <path class="pmap-edge" data-from="highway-lemma" data-to="blank-grid"
+              d="M 690 110 C 690 135, 444 127, 444 149" marker-end="url(#pmap-arrow)"/>
+        <!-- 2 -> 4 -->
+        <path class="pmap-edge" data-from="highway-lemma" data-to="insertion"
+              d="M 774 110 L 774 149" marker-end="url(#pmap-arrow)"/>
+
+        <!-- 3 -> 5 -->
+        <path class="pmap-edge" data-from="blank-grid" data-to="one-two-cells"
+              d="M 366 236 L 366 275" marker-end="url(#pmap-arrow)"/>
+        <!-- 4 -> 5 -->
+        <path class="pmap-edge" data-from="insertion" data-to="one-two-cells"
+              d="M 690 236 C 690 261, 444 253, 444 275" marker-end="url(#pmap-arrow)"/>
+        <!-- 4 -> 6 -->
+        <path class="pmap-edge" data-from="insertion" data-to="no-guard"
+              d="M 774 236 L 774 275" marker-end="url(#pmap-arrow)"/>
+        <!-- 4 -> 7 (outer-right generalization rail) -->
+        <path class="pmap-edge pmap-edge--dashed" data-from="insertion" data-to="lane-guards"
+              d="M 944 194 L 958 194 Q 968 194 968 204 L 968 436 Q 968 446 958 446 L 947 446"
+              marker-end="url(#pmap-arrow)"/>
+
+        <!-- 6 -> 7 -->
+        <path class="pmap-edge" data-from="no-guard" data-to="lane-guards"
+              d="M 774 362 L 774 401" marker-end="url(#pmap-arrow)"/>
+
+        <!-- 5 -> 8 -->
+        <path class="pmap-edge" data-from="one-two-cells" data-to="kernel-reduction"
+              d="M 366 362 L 366 401" marker-end="url(#pmap-arrow)"/>
+        <!-- 7 -> 8 -->
+        <path class="pmap-edge" data-from="lane-guards" data-to="kernel-reduction"
+              d="M 604 446 L 539 446" marker-end="url(#pmap-arrow)"/>
+
+        <!-- 8 -> 9 -->
+        <path class="pmap-edge" data-from="kernel-reduction" data-to="native-build"
+              d="M 444 488 C 444 513, 690 505, 690 527" marker-end="url(#pmap-arrow)"/>
+        <!-- 8 -> 10 -->
+        <path class="pmap-edge" data-from="kernel-reduction" data-to="comparator"
+              d="M 366 488 L 366 527" marker-end="url(#pmap-arrow)"/>
+        <!-- 9 -> 10 -->
+        <path class="pmap-edge" data-from="native-build" data-to="comparator"
+              d="M 604 572 L 539 572" marker-end="url(#pmap-arrow)"/>
+
+        <!-- 10 -> 11 -->
+        <path class="pmap-edge pmap-edge--dashed" data-from="comparator" data-to="open-frontier"
+              d="M 366 614 C 366 644, 570 631, 570 657" marker-end="url(#pmap-arrow)"/>
+      </g>
+
+      <!-- Milestone nodes -->
+      <g class="pmap-nodes">
+        <!-- 01 -->
+        <g class="pmap-node pmap-node--confirmed" data-node="statement" tabindex="0" role="button" aria-label="Milestone 1: Statement and Rules">
+          <rect x="196" y="26" width="340" height="84" rx="12" class="pmap-node__box"/>
+          <circle cx="214" cy="44" r="4" class="pmap-node__dot"/>
+          <text x="225" y="48" class="pmap-node__kicker">01 · STATEMENT.LEAN</text>
+          <text x="520" y="48" text-anchor="end" class="pmap-node__badge">✓ Kernel</text>
+          <text x="212" y="72" class="pmap-node__title">Statement &amp; Rules</text>
+          <text x="212" y="94" class="pmap-node__sub">124 lines · 0 imports · ThreeBlackCells</text>
+        </g>
+
+        <!-- 02 -->
+        <g class="pmap-node pmap-node--confirmed" data-node="highway-lemma" tabindex="0" role="button" aria-label="Milestone 2: Highway Lemma">
+          <rect x="604" y="26" width="340" height="84" rx="12" class="pmap-node__box"/>
+          <circle cx="622" cy="44" r="4" class="pmap-node__dot"/>
+          <text x="633" y="48" class="pmap-node__kicker">02 · HIGHWAYLEMMA.LEAN</text>
+          <text x="928" y="48" text-anchor="end" class="pmap-node__badge">✓ Kernel</text>
+          <text x="620" y="72" class="pmap-node__title">Highway Lemma</text>
+          <text x="620" y="94" class="pmap-node__sub">highway_lemma · R + v ⊆ R ⇒ eternal drift</text>
+        </g>
+
+        <!-- 03 -->
+        <g class="pmap-node pmap-node--confirmed" data-node="blank-grid" tabindex="0" role="button" aria-label="Milestone 3: Blank Grid">
+          <rect x="196" y="152" width="340" height="84" rx="12" class="pmap-node__box"/>
+          <circle cx="214" cy="170" r="4" class="pmap-node__dot"/>
+          <text x="225" y="174" class="pmap-node__kicker">03 · BLANKGRID.LEAN</text>
+          <text x="520" y="174" text-anchor="end" class="pmap-node__badge">✓ Kernel</text>
+          <text x="212" y="198" class="pmap-node__title">Blank Grid (0 Black Cells)</text>
+          <text x="212" y="220" class="pmap-node__sub">blank_grid_highway · exact onset t = 9,976</text>
+        </g>
+
+        <!-- 04 -->
+        <g class="pmap-node pmap-node--confirmed" data-node="insertion" tabindex="0" role="button" aria-label="Milestone 4: Insertion Theorem">
+          <rect x="604" y="152" width="340" height="84" rx="12" class="pmap-node__box"/>
+          <circle cx="622" cy="170" r="4" class="pmap-node__dot"/>
+          <text x="633" y="174" class="pmap-node__kicker">04 · STRETCH.LEAN / STRETCHMANY.LEAN</text>
+          <text x="928" y="174" text-anchor="end" class="pmap-node__badge">✓ Kernel</text>
+          <text x="620" y="198" class="pmap-node__title">Insertion Theorem (Guards)</text>
+          <text x="620" y="220" class="pmap-node__sub">insertion, insertionL · 1 run ⇒ ∞ patterns</text>
+        </g>
+
+        <!-- 05 -->
+        <g class="pmap-node pmap-node--confirmed" data-node="one-two-cells" tabindex="0" role="button" aria-label="Milestone 5: One and Two Black Cells">
+          <rect x="196" y="278" width="340" height="84" rx="12" class="pmap-node__box"/>
+          <circle cx="214" cy="296" r="4" class="pmap-node__dot"/>
+          <text x="225" y="300" class="pmap-node__kicker">05 · SYMMETRY.LEAN</text>
+          <text x="520" y="300" text-anchor="end" class="pmap-node__badge">✓ Kernel</text>
+          <text x="212" y="324" class="pmap-node__title">1 &amp; 2 Black Cells Covering</text>
+          <text x="212" y="346" class="pmap-node__sub">153,917 families · 4.77M singles (~17 min)</text>
+        </g>
+
+        <!-- 06 -->
+        <g class="pmap-node pmap-node--definition" data-node="no-guard" tabindex="0" role="button" aria-label="Milestone 6: Obstruction 116-Step Lane">
+          <rect x="604" y="278" width="340" height="84" rx="12" class="pmap-node__box"/>
+          <circle cx="622" cy="296" r="4" class="pmap-node__dot"/>
+          <text x="633" y="300" class="pmap-node__kicker">06 · NOGUARD.LEAN</text>
+          <text x="928" y="300" text-anchor="end" class="pmap-node__badge">◆ Obstruction</text>
+          <text x="620" y="324" class="pmap-node__title">The 116-Step Lane Barrier</text>
+          <text x="620" y="346" class="pmap-node__sub">no_cover_104 · onset 12,294 + 220n</text>
+        </g>
+
+        <!-- 07 -->
+        <g class="pmap-node pmap-node--confirmed" data-node="lane-guards" tabindex="0" role="button" aria-label="Milestone 7: Generalized Lane Guards and Modular Splitting">
+          <rect x="604" y="404" width="340" height="84" rx="12" class="pmap-node__box"/>
+          <circle cx="622" cy="422" r="4" class="pmap-node__dot"/>
+          <text x="633" y="426" class="pmap-node__kicker">07 · LANES.LEAN / FAR36.LEAN</text>
+          <text x="928" y="426" text-anchor="end" class="pmap-node__badge">✓ Kernel + Mod</text>
+          <text x="620" y="450" class="pmap-node__title">Lane Guards &amp; Mod Splitting</text>
+          <text x="620" y="472" class="pmap-node__sub">151,888 lane families · mod 36 &amp; mod 60</text>
+        </g>
+
+        <!-- 08 -->
+        <g class="pmap-node pmap-node--confirmed" data-node="kernel-reduction" tabindex="0" role="button" aria-label="Milestone 8: Three-Cell Kernel Reduction">
+          <rect x="196" y="404" width="340" height="84" rx="12" class="pmap-node__box"/>
+          <circle cx="214" cy="422" r="4" class="pmap-node__dot"/>
+          <text x="225" y="426" class="pmap-node__kicker">08 · THREECELLSBIG.LEAN</text>
+          <text x="520" y="426" text-anchor="end" class="pmap-node__badge">✓ 5/5 Checkers</text>
+          <text x="212" y="450" class="pmap-node__title">3-Cell Kernel Reduction</text>
+          <text x="212" y="472" class="pmap-node__sub">three_black_cells_t · 3 standard axioms</text>
+        </g>
+
+        <!-- 09 -->
+        <g class="pmap-node pmap-node--claim" data-node="native-build" tabindex="0" role="button" aria-label="Milestone 9: Exhaustive Lean Build">
+          <rect x="604" y="530" width="340" height="84" rx="12" class="pmap-node__box"/>
+          <circle cx="622" cy="548" r="4" class="pmap-node__dot"/>
+          <text x="633" y="552" class="pmap-node__kicker">09 · THREEBLACKCELLS.LEAN</text>
+          <text x="928" y="552" text-anchor="end" class="pmap-node__badge">◐ native_decide</text>
+          <text x="620" y="576" class="pmap-node__title">Exhaustive Lean Build</text>
+          <text x="620" y="598" class="pmap-node__sub">196M families · ~7B singles · 3,641 checks</text>
+        </g>
+
+        <!-- 10 -->
+        <g class="pmap-node pmap-node--claim" data-node="comparator" tabindex="0" role="button" aria-label="Milestone 10: Lake Comparator Audit">
+          <rect x="196" y="530" width="340" height="84" rx="12" class="pmap-node__box"/>
+          <circle cx="214" cy="548" r="4" class="pmap-node__dot"/>
+          <text x="225" y="552" class="pmap-node__kicker">10 · CHALLENGE.LEAN / COMPARATOR</text>
+          <text x="520" y="552" text-anchor="end" class="pmap-node__badge">◐ Audited</text>
+          <text x="212" y="576" class="pmap-node__title">lake comparator Sandbox</text>
+          <text x="212" y="598" class="pmap-node__sub">kernel 8/8 ✓ · +3,641 ✓ · std-only ✗</text>
+        </g>
+
+        <!-- 11 -->
+        <g class="pmap-node pmap-node--open" data-node="open-frontier" tabindex="0" role="button" aria-label="Milestone 11: Highway Conjecture Open Frontier">
+          <rect x="340" y="660" width="460" height="80" rx="12" class="pmap-node__box pmap-node__box--dashed"/>
+          <circle cx="358" cy="678" r="4" class="pmap-node__dot"/>
+          <text x="369" y="682" class="pmap-node__kicker">11 · OPEN FRONTIER</text>
+          <text x="784" y="682" text-anchor="end" class="pmap-node__badge">○ Open</text>
+          <text x="356" y="706" class="pmap-node__title">Pure-Kernel Checks &amp; Full Highway Conjecture</text>
+          <text x="356" y="726" class="pmap-node__sub">HighwayConjecture · eliminate native_decide · all finite grids</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Guided tour & inspector controls -->
+  <div class="pmap-controls">
+    <div class="pmap-step-indicator">
+      <span class="pmap-step-label" data-pmap-step>Milestone 01 / 11</span>
+      <span class="pmap-step-chain" data-pmap-chain></span>
+    </div>
+    <div class="pmap-control-buttons">
+      <button type="button" class="pmap-btn" data-pmap-prev aria-label="Previous milestone">← Prev</button>
+      <button type="button" class="pmap-btn" data-pmap-next aria-label="Next milestone">Next →</button>
+      <button type="button" class="pmap-btn pmap-btn--ghost" data-pmap-all aria-pressed="false">Show all 11</button>
+    </div>
+  </div>
+
+  <!-- Detail cards (one shown at a time on screen, all printed on Cmd+P) -->
+  <div class="pmap-details" data-pmap-details>
+
+    <!-- 01: Statement -->
+    <div class="pmap-detail is-active" data-detail="statement">
+      {% capture s1 %}
+      Every cell is a lattice point $z = (x, y) \in \mathbb{Z}^2$, with coloring $c : \mathbb{Z}^2 \to \{\text{white}, \text{black}\}$, position $p \in \mathbb{Z}^2$, and heading $d \in \{N, E, S, W\}$. A state $\sigma$ is **on the highway** (`OnHighway σ`) if there exist a diagonal drift $w \in \{(\pm 2, \pm 2)\}$ and a time $K \in \mathbb{N}$ such that:
+
+      $$\forall j \in \mathbb{N}, \quad p_{K + j + 104} = p_{K + j} + w.$$
+
+      `Statement.lean` is 124 lines and imports **nothing**: every other module in the 100-file development, as well as the independent `lake comparator` challenge, targets these exact definitions.
+      {% endcapture %}
+      {% capture l1 %}
+def OnHighway (σ : State) : Prop :=
+  ∃ (w : Cell) (K : Nat), (w.x = 2 ∨ w.x = -2) ∧ (w.y = 2 ∨ w.y = -2) ∧
+    ∀ j, (run (K + j + 104) σ).pos = (run (K + j) σ).pos + w
+
+def AtMostBlack (m : Nat) (σ : State) : Prop :=
+  ∃ A : List Cell, A.length ≤ m ∧ ∀ z, σ.col z = true ↔ z ∈ A
+
+def ThreeBlackCells : Prop :=
+  ∀ σ : State, AtMostBlack 3 σ → OnHighway σ
+      {% endcapture %}
+      {% include theorem_card.html
+         kind="ACT 0 · DEFINITION"
+         title="Trusted Statement & Dynamics of Langton's Ant"
+         status="Confirmed"
+         variant="confirmed"
+         subtitle="124 lines · 0 imports · trusted base for lake comparator"
+         statement=s1
+         formal_statement=l1
+         formal_label="DEFINITIONS (LEAN)"
+         source="File: `proofs/langtons_ant/lean/LangtonsAnt/Statement.lean#L104-L118`"
+         tags="act-0-foundations, zero-imports, trusted-base" %}
+    </div>
+
+    <!-- 02: Highway Lemma -->
+    <div class="pmap-detail" data-detail="highway-lemma">
+      {% capture s2 %}
+      Let $s$ be any state of Langton's ant on $\mathbb{Z}^2$, $P > 0$ a period, $v \in \mathbb{Z}^2$ a displacement vector, and $R \subseteq \mathbb{Z}^2$ a forward-invariant region satisfying $R + v \subseteq R$. Suppose that during the first $P$ steps from $s$, every visited cell lies in $R$, the heading returns to `s.dir` at step $P$, the position shifts by $v$ ($p_P = p_0 + v$), and the coloring inside $R$ shifts by $v$ ($c_P(z + v) = c_0(z)$ for all $z \in R$). Then the orbit repeats with period $P$ and drift $v$ forever:
+
+      $$\forall n \in \mathbb{N}, \quad p_{n+P} = p_n + v.$$
+      {% endcapture %}
+      {% capture p2 %}
+import LangtonsAnt.Basic
+open LangtonsAnt
+      {% endcapture %}
+      {% capture l2 %}
+theorem LangtonsAnt.highway_lemma (s : State) (P : Nat) (v : Cell) (R : Cell → Prop)
+    (hP : 0 < P)
+    (hR : ∀ z, R z → R (z + v))
+    (hpath : ∀ j, j < P → R (run j s).pos)
+    (hdir : (run P s).dir = s.dir)
+    (hpos : (run P s).pos = s.pos + v)
+    (hcol : ∀ z, R z → (run P s).col (z + v) = s.col z) :
+    ∀ n, (run (n + P) s).pos = (run n s).pos + v
+      {% endcapture %}
+      {% include theorem_card.html
+         kind="ACT 0 · THEOREM"
+         title="Highway Lemma"
+         status="Confirmed"
+         variant="confirmed"
+         subtitle="Kernel-checked · 3 standard axioms only · accepted by all 5 paranoid checkers"
+         statement=s2
+         notes="Taking $R = \{z : \langle z, v \rangle \ge a\}$ turns eternal periodicity into a finite set-equality check on a single 104-step window."
+         preamble=p2
+         formal_statement=l2
+         source="File: `proofs/langtons_ant/lean/LangtonsAnt/HighwayLemma.lean#L163-L200`"
+         tags="act-0-foundations, certificate-engine, kernel-checked" %}
+    </div>
+
+    <!-- 03: Blank Grid -->
+    <div class="pmap-detail" data-detail="blank-grid">
+      {% capture s3 %}
+      Started on the all-white grid `blank` at $(0, 0)$ facing north, Langton's ant reaches its highway at step $t_0 = 10{,}504$ at $(-26, -2)$ facing north. Checking the half-plane $R = \{(x, y) : x + y \le -25\}$ inside the Lean kernel (`decide +kernel`) verifies the hypotheses of `highway_lemma`, and checking earlier steps proves that $t = 9{,}976$ is the **exact** first step of periodic drift $v = (-2, -2)$:
+
+      $$\forall n \ge 9{,}976, \quad p_{n + 104} = p_n + (-2, -2), \qquad p_{9975 + 104} \neq p_{9975} + (-2, -2).$$
+      {% endcapture %}
+      {% capture p3 %}
+import LangtonsAnt.HighwayLemma
+open LangtonsAnt
+      {% endcapture %}
+      {% capture l3 %}
+theorem LangtonsAnt.blank_grid_highway :
+    (∀ n, 9976 ≤ n → (run (n + 104) blank).pos = (run n blank).pos + ⟨-2, -2⟩) ∧
+    (run (9975 + 104) blank).pos ≠ (run 9975 blank).pos + ⟨-2, -2⟩
+      {% endcapture %}
+      {% include theorem_card.html
+         kind="ACT 1 · THEOREM"
+         title="The Blank Grid Reaches the Highway at Step 9,976"
+         status="Confirmed"
+         variant="confirmed"
+         subtitle="Pure Lean kernel evaluation (decide +kernel) · 0 native_decide axioms"
+         statement=s3
+         notes="Settles the 0-black-cell base case and fixes the exact 1,486 near cells and 22 periodic highway residues where a first black cell can ever be met."
+         preamble=p3
+         formal_statement=l3
+         source="File: `proofs/langtons_ant/lean/LangtonsAnt/BlankGrid.lean#L150-L153`"
+         tags="act-1-blank-grid, zero-black-cells, pure-kernel" %}
+    </div>
+
+    <!-- 04: Insertion Theorem -->
+    <div class="pmap-detail" data-detail="insertion">
+      {% capture s4 %}
+      Cut the plane across a white gap between two separated parts of a pattern and shift everything beyond the cut by $n$ periods of a periodic road (`stretchN L s n σ`). A **guard** certifies that the unstretched run crosses the cut only in complete periodic blocks of length $P$ carrying the coloring along. Then for **every** $n \in \mathbb{N}$, the stretched run mirrors the unstretched run with $n$ additional periods inserted at each of the $m$ crossings:
+
+      $$\exists k,\quad \mathrm{run}_k(\sigma) = \tau \;\land\; \mathrm{run}_{k + Pnm}(\mathrm{stretch}_n(\sigma)) = \mathrm{stretch}_n(\tau).$$
+
+      `StretchMany.lean` generalizes this to an arbitrary **stack of layers** (`insertionL`), allowing up to three independently movable parts (parallel, perpendicular, or opposing stretches).
+      {% endcapture %}
+      {% capture p4 %}
+import LangtonsAnt.Stretch
+import LangtonsAnt.StretchMany
+open LangtonsAnt
+      {% endcapture %}
+      {% capture l4 %}
+theorem LangtonsAnt.insertion {L : Leveling} {P : Nat} (hP : 0 < P) (n : Nat)
+    {σ : State} {s : Int} {τ : State} {s' : Int} {m : Nat}
+    (h : Guarded L P σ s τ s' m) :
+    ∃ k, run k σ = τ ∧ run (k + P * n * m) (stretchN L s n σ) = stretchN L s' n τ
+
+theorem LangtonsAnt.insertionL {P : Nat} (hP : 0 < P) {σ : State} {As₀ : List Layer}
+    {τ : State} {As : List Layer} {K : Nat} (h : GuardedL P σ As₀ τ As K) :
+    ∃ k, run k σ = τ ∧ run (k + K) (stack As₀ σ) = stack As τ
+      {% endcapture %}
+      {% include theorem_card.html
+         kind="ACT 1 · THEOREM"
+         title="Insertion Theorem (Single Cut & Multi-Layer Stacks)"
+         status="Confirmed"
+         variant="confirmed"
+         subtitle="Kernel-checked · 3 standard axioms · works for any block period P > 0"
+         statement=s4
+         notes="Turns one finite verified run into a proof for an infinite parametric family — and records every cell visited across all members so the next black cell can be enumerated without search."
+         preamble=p4
+         formal_statement=l4
+         source="Files: `LangtonsAnt/Stretch.lean#L741-L744`, `LangtonsAnt/StretchMany.lean#L592-L595`"
+         tags="act-1-guards, infinite-families, kernel-checked" %}
+    </div>
+
+    <!-- 05: 1 & 2 Black Cells -->
+    <div class="pmap-detail" data-detail="one-two-cells">
+      {% capture s5 %}
+      By translation and 90° rotational symmetry (`Symmetry.lean`), any starting cell and heading reduce to the ant at the origin facing north. Taking black cells in the order the ant encounters them covers every 1-cell and 2-cell configuration:
+
+      - **Level 1**: 2,366 near single patterns + 22 far highway families.
+      - **Level 2**: 153,917 guarded families + 4,768,340 single patterns (checked in ~17 minutes).
+
+      For one and two black cells, every family crossed its gaps purely on 104-step highways.
+      {% endcapture %}
+      {% capture p5 %}
+import LangtonsAnt.TwoCells
+open LangtonsAnt
+      {% endcapture %}
+      {% capture l5 %}
+theorem LangtonsAnt.one_black_cell (hB : blankCheck = true)
+    (hN : ∀ t, t < P * 141 → ∃ toks, checkNear t toks = true)
+    (hF : ∀ j, j < P → ∃ toks, checkFar j toks = true)
+    (σ : State) (h : OneBlack σ) : OnHighway σ
+
+theorem LangtonsAnt.two_black_cells (hB : blankCheck = true)
+    (hN : ∀ t, t < P * 141 → ∃ toks, checkNear t toks = true)
+    (hF : ∀ j, j < P → ∃ toks, checkFar j toks = true)
+    (σ : State) (h : TwoBlack σ) : OnHighway σ
+      {% endcapture %}
+      {% include theorem_card.html
+         kind="ACT 2 · THEOREM"
+         title="One and Two Black Cells Covering"
+         status="Confirmed"
+         variant="confirmed"
+         subtitle="Reduction theorems kernel-checked (3 axioms) · reproduces prior results of Ke & imfinn with full trajectory itineraries"
+         statement=s5
+         notes="B1 and B2 cannot simply be imported as black boxes for B3: placing a third cell requires knowing the exact visited-cell itinerary of every 2-cell family."
+         preamble=p5
+         formal_statement=l5
+         source="File: `proofs/langtons_ant/lean/LangtonsAnt/Symmetry.lean#L158-L231`"
+         tags="act-2-covering, one-black-cell, two-black-cells" %}
+    </div>
+
+    <!-- 06: 116-Step Lane Obstruction -->
+    <div class="pmap-detail" data-detail="no-guard">
+      {% capture s6 %}
+      At three black cells, highway-only guards hit a genuine mathematical barrier. Place the three cells
+
+      $$(-26, 2), \qquad (-28, 0), \qquad (-23, 10)$$
+
+      shifted $n$ periods out along the blank-grid highway by $(-2n, -2n)$. The ant rides out on the 104-step highway, hits the cluster, and **returns right along its own trail** in a periodic **116-step lane**, reaching its final north-west highway at step $12{,}294 + 220n$ ($220 = 104 + 116$).
+
+      Using the Fine–Wilf periodicity theorem on turn words, `NoGuard.lean` proves that **no finite list of 104-step highway guards can ever cover all $n$**.
+      {% endcapture %}
+      {% capture p6 %}
+import LangtonsAnt.FamiliesLanes
+open LangtonsAnt
+      {% endcapture %}
+      {% capture l6 %}
+theorem LangtonsAnt.no_cover_104 (certs : List LaneFamily)
+    (hok : ∀ f, f ∈ certs → f.crossings.isSome = true ∧ allP f.rules = true) :
+    ∃ M, ∀ n : Nat, M < n → ∀ f, f ∈ certs → ∀ ν : Nat → Nat,
+      f.member ν ≠ ofCells [⟨-26 - 2 * n, 2 - 2 * n⟩,
+                            ⟨-28 - 2 * n, -2 * n⟩,
+                            ⟨-23 - 2 * n, 10 - 2 * n⟩]
+      {% endcapture %}
+      {% include theorem_card.html
+         kind="ACT 2 · OBSTRUCTION"
+         title="No Finite 104-Step Guard Covering: The 116-Step Lane"
+         status="Obstruction Proved"
+         variant="definition"
+         subtitle="Turning point of the proof · Fine–Wilf period incompatibility between 104 and 116"
+         statement=s6
+         notes="Previously a 116-step return lane had been observed with six black cells (Ke, 2026); three black cells suffice, forcing the guard formalism itself to be generalized."
+         preamble=p6
+         formal_statement=l6
+         source="File: `proofs/langtons_ant/lean/LangtonsAnt/NoGuard.lean#L521-L540`"
+         tags="act-2-obstruction, 116-step-lane, fine-wilf" %}
+    </div>
+
+    <!-- 07: Generalized Lane Guards & Modular Splitting -->
+    <div class="pmap-detail" data-detail="lane-guards">
+      {% capture s7 %}
+      Because `Stretch.lean` and `StretchMany.lean` were formulated for an arbitrary block period $P > 0$ and abstract `Leveling`, the Insertion Theorem generalizes seamlessly to **lane crossings of any length** ($116$, $5212$, …) and to **scaled stretches by $p$ highway periods at a time** (`SDrift` with `Leveling.scaled`).
+
+      When a lane shifts the ant by $p$ highway periods per lane cycle ($p = 5, 6, 18, 36, \dots$), the trajectory depends on distance modulo $p$ and one family splits into residue classes — settling all **151,888** non-highway families plus the final **591** multi-parameter lane families (moduli up to 60).
+      {% endcapture %}
+      {% capture p7 %}
+import LangtonsAnt.Lanes
+import LangtonsAnt.LaneStretch
+import LangtonsAnt.Far36
+open LangtonsAnt
+      {% endcapture %}
+      {% capture l7 %}
+-- Arbitrary-length lane blocks & divisibility of stretch period (3 standard axioms)
+theorem LangtonsAnt.LaneFamily.inserted_passage {f : LaneFamily}
+    {ids : List (Nat × Nat)} (h : f.crossings = some ids) ...
+
+-- Concrete mod-36 multi-period lane milestone (including a 5,212-step lane)
+theorem LangtonsAnt.far3_reach (K : Nat) :
+    ∃ w : Drift, ReachesHighway w (ofCells (far3 K))
+      {% endcapture %}
+      {% include theorem_card.html
+         kind="ACT 3 · BREAKTHROUGH"
+         title="Generalized Lane Guards & Modular Residue Splitting"
+         status="Confirmed"
+         variant="confirmed"
+         subtitle="General theory (Lanes.lean, LaneStretch.lean) kernel-checked · settles all 151,888 lane families"
+         statement=s7
+         notes="The covering never requires a pre-computed catalog of all possible lanes — it discovers whichever lanes appear as it traverses the families."
+         preamble=p7
+         formal_statement=l7
+         source="Files: `LangtonsAnt/Lanes.lean`, `LangtonsAnt/LaneStretch.lean`, `LangtonsAnt/Far36.lean#L38-L50`"
+         tags="act-3-breakthrough, lane-guards, mod-36, mod-60" %}
+    </div>
+
+    <!-- 08: 3-Cell Kernel Reduction -->
+    <div class="pmap-detail" data-detail="kernel-reduction">
+      {% capture s8 %}
+      Putting the blank-grid base, multi-layer lane insertion, symmetry reduction, and self-generating box covering together yields two pure-kernel theorems: `three_black_cells_t` and `threeBlackCells_of_tasks`. They prove — using **only the 3 standard axioms of Lean** — that if a finite list of self-contained checks returns `true`, then **every** state with at most three black cells ends on the highway.
+
+      Because the Lean checks re-derive their own case lists from the itineraries, **nothing is trusted from the search scripts** that discovered the guards.
+      {% endcapture %}
+      {% capture p8 %}
+import LangtonsAnt.ThreeCellsBig
+import LangtonsAnt.Certificates
+open LangtonsAnt
+      {% endcapture %}
+      {% capture l8 %}
+theorem LangtonsAnt.three_black_cells_t (hB : blankCheck = true)
+    (hN : ∀ t, t < P * 141 →
+      ∃ oracle, checkNear3 oracle t = true ∨ checkNear3q oracle t = true)
+    (hF : ∀ j, j < P → farSeen j = true ∨
+      ∃ g kids, farKids j g = some kids ∧
+        ∀ K, K ∈ kids → ∃ oracle,
+          B1 oracle K = true ∨ B1q oracle K = true ∨
+          (∃ L, B1s (accSet L) oracle K = true) ∨
+          ∃ L, B1t (accSet L) oracle K = true)
+    (σ : State) (h : AtMostBlack 3 σ) : OnHighway σ
+
+theorem LangtonsAnt.threeBlackCells_of_tasks (hB : blankCheck = true)
+    (hN : ∀ t, t < 104 * 141 → NearOK t)
+    (hF : ∀ j, j < 104 → FarOK j) : ThreeBlackCells
+      {% endcapture %}
+      {% include theorem_card.html
+         kind="ACT 3 · KERNEL THEOREM"
+         title="Pure-Kernel Reduction for At Most Three Black Cells"
+         status="Confirmed"
+         variant="confirmed"
+         subtitle="3 standard axioms only · passed --paranoid on all 5 checkers (Lean, lean4lean, nanoda, con-leche, con-ron)"
+         statement=s8
+         preamble=p8
+         formal_statement=l8
+         source="Files: `LangtonsAnt/ThreeCellsBig.lean#L126-L143`, `LangtonsAnt/Certificates.lean#L345-L347`"
+         tags="act-3-kernel, standard-axioms-only, paranoid-verified" %}
+    </div>
+
+    <!-- 09: Exhaustive Lean Build -->
+    <div class="pmap-detail" data-detail="native-build">
+      {% capture s9 %}
+      To discharge every hypothesis of `threeBlackCells_of_tasks` without external scripts counting answers, the checks were packaged into **3,616 Lean modules** (2,366 near first cells + 1,250 far box batches) covering **196 million families** and **~7 billion single patterns**.
+
+      Compiled on 13 December 2026 across four x86-64 Linux cluster nodes (Lean 4.35.0, **3,360 CPU-hours**; 7,456 tree files SHA-256 matched), each check was evaluated by `native_decide`, producing the hypothesis-free theorem `threeBlackCells : ThreeBlackCells` depending on the 3 standard axioms plus **3,641 `native_decide` axioms**.
+      {% endcapture %}
+      {% capture p9 %}
+import Checks
+import ThreeBlackCells.Blank
+open LangtonsAnt
+      {% endcapture %}
+      {% capture l9 %}
+theorem LangtonsAnt.threeBlackCells : ThreeBlackCells :=
+  threeBlackCells_of_tasks blankCheck_true Checks.near Checks.far
+
+-- #axioms_counted LangtonsAnt.threeBlackCells:
+-- [propext, Classical.choice, Quot.sound] + 3,641 native_decide axioms
+      {% endcapture %}
+      {% include theorem_card.html
+         kind="ACT 4 · CLAIM"
+         title="Hypothesis-Free Build via 3,641 Compiled Lean Checks"
+         status="Claim · 3,641 native_decide"
+         variant="claim"
+         subtitle="Completed 13 Dec 2026 · 3,360 CPU-hours · unrefereed · depends on Lean compiler for the finite checks"
+         statement=s9
+         preamble=p9
+         formal_statement=l9
+         source="File: `proofs/langtons_ant/lean/ThreeBlackCells.lean#L35-L50`, log: `build_2026-12-13/print_axioms.txt`"
+         tags="act-4-verification, 196M-families, 7B-singles, native-decide" %}
+    </div>
+
+    <!-- 10: lake comparator Audit -->
+    <div class="pmap-detail" data-detail="comparator">
+      {% capture s10 %}
+      On 14 December 2026, Lean 4.35.0's independent judge `lake comparator` ran in an unprivileged `bubblewrap` sandbox (no network, isolated exports) against three explicit axiom policies — drawing the **exact trust boundary** of the claim:
+
+      1. `comparator_kernel.json` (8 core theorems, **3 standard axioms**): **Accepted** by Lean kernel, paranoid mode, `lean4lean`, `nanoda`, `con-leche`, and `con-ron`.
+      2. `comparator.json` (`threeBlackCells`, **3 standard + 3,641 `native_decide` axioms**): **Accepted** (`Your solution is okay!`) by Lean kernel, paranoid mode, and `nanoda`.
+      3. `comparator_standard.json` (`threeBlackCells`, **3 standard axioms alone**): **Rejected** at the first `native_decide` axiom — confirming those 3,641 computations are the *only* gap outside the kernel.
+      {% endcapture %}
+      {% capture p10 %}
+import LangtonsAnt.Statement
+open LangtonsAnt
+      {% endcapture %}
+      {% capture l10 %}
+-- Challenge.lean (imports Statement.lean and nothing else):
+theorem LangtonsAnt.threeBlackCells : ThreeBlackCells := sorry
+
+-- Commands run in bubblewrap sandbox (14 Dec 2026):
+--   lake comparator --config comparator_kernel.json     ✓ Accepted (5/5 checkers)
+--   lake comparator                                     ✓ Accepted (+3,641 native_decide)
+--   lake comparator --config comparator_standard.json   ✗ Stops at native_decide axiom
+      {% endcapture %}
+      {% include theorem_card.html
+         kind="ACT 4 · INDEPENDENT AUDIT"
+         title="lake comparator Sandbox Judgment & Trust Boundary"
+         status="Audited · Explicit Boundary"
+         variant="claim"
+         subtitle="Run 14 Dec 2026 in bubblewrap 0.6.1 · statement verified directly against standalone Statement.lean"
+         statement=s10
+         preamble=p10
+         formal_statement=l10
+         source="Files: `Challenge.lean`, `comparator.json`, `comparator_kernel.json`, log: `build_2026-12-14/comparator.txt`"
+         tags="act-4-audit, lake-comparator, trust-boundary" %}
+    </div>
+
+    <!-- 11: Open Frontier -->
+    <div class="pmap-detail" data-detail="open-frontier">
+      {% capture s11 %}
+      Two major horizons remain open beyond this milestone map:
+
+      1. **Eliminating `native_decide`**: replacing compiled evaluations with pure-kernel reductions / symbolic invariants so that small-$m$ theorems pass `comparator_standard.json` on the 3 standard axioms alone.
+      2. **The full Highway Conjecture (`HighwayConjecture`)**: proving that from *every* finite initial set of black cells — of any cardinality $m \in \mathbb{N}$ — Langton's ant eventually locks onto a 104-step highway.
+      {% endcapture %}
+      {% capture l11 %}
+def HighwayConjecture : Prop :=
+  ∀ σ : State, (∃ A : List Cell, ∀ z, σ.col z = true ↔ z ∈ A) → OnHighway σ
+      {% endcapture %}
+      {% include theorem_card.html
+         kind="ACT 5 · OPEN CONJECTURE"
+         title="Pure-Kernel Verification & The Full Highway Conjecture"
+         status="Open"
+         variant="open"
+         subtitle="Unsettled since Langton (1986) · ThreeBlackCells settles only the m ≤ 3 slice"
+         statement=s11
+         formal_statement=l11
+         formal_label="OPEN STATEMENT (LEAN)"
+         source="File: `proofs/langtons_ant/lean/LangtonsAnt/Statement.lean#L121-L122`"
+         tags="act-5-frontier, highway-conjecture, open-problem" %}
+    </div>
+
+  </div>
+</section>
