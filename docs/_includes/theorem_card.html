@@ -1,0 +1,149 @@
+{% comment %}
+Prove2Me-inspired theorem / lemma / formal statement card.
+
+Usage in a Jekyll post (using Liquid capture for multi-line math or Lean code):
+
+  {% capture stmt %}
+  Let $s$ be any state of Langton's ant on $\mathbb{Z}^2$, $P > 0$ a period,
+  $v \in \mathbb{Z}^2$ a displacement vector, and $R \subseteq \mathbb{Z}^2$
+  a forward-invariant region satisfying $R + v \subseteq R$.
+
+  $$\forall n \in \mathbb{N}, \quad p_{n+P} = p_n + v.$$
+  {% endcapture %}
+
+  {% capture preamble %}
+  import LangtonsAnt.Basic
+  open LangtonsAnt
+  {% endcapture %}
+
+  {% capture lean %}
+  theorem highway_lemma (s : State) (P : Nat) (v : Cell) (R : Cell → Prop)
+      (hP : 0 < P)
+      (hR : ∀ z, R z → R (z + v)) :
+      ∀ n, (run (n + P) s).pos = (run n s).pos + v
+  {% endcapture %}
+
+  {% include theorem_card.html
+     kind="REFERENCE · THEOREM"
+     title="Highway Lemma for Langton's ant"
+     status="Confirmed"
+     subtitle="Kernel-checked theorem · standard axioms only"
+     statement=stmt
+     notes="Fundamental certificate engine enabling finite verification of periodic highway motion."
+     preamble=preamble
+     formal_statement=lean
+     source="proofs/langtons_ant/lean/LangtonsAnt/HighwayLemma.lean#L154-L200"
+     tags="langtons-ant-three-cells, dynamical-systems, cellular-automata" %}
+
+Variants: "confirmed" (emerald), "claim" (amber), "definition" (blue), "open" (slate).
+If `variant` is omitted, it is inferred from `status` (defaulting to "confirmed").
+Pass `collapsed="true"` to render collapsed by default.
+{% endcomment %}
+
+{% assign card_kind = include.kind | default: "THEOREM" %}
+{% assign card_status = include.status | default: "" %}
+{% assign card_status_down = card_status | downcase %}
+{% assign card_lang = include.code_lang | default: "lean" %}
+
+{% if include.variant %}
+  {% assign card_variant = include.variant %}
+{% elsif card_status_down contains "confirm" or card_status_down contains "verif" or card_status_down contains "kernel" or card_status_down contains "proved" %}
+  {% assign card_variant = "confirmed" %}
+{% elsif card_status_down contains "claim" or card_status_down contains "native" or card_status_down contains "unref" %}
+  {% assign card_variant = "claim" %}
+{% elsif card_status_down contains "open" or card_status_down contains "conject" %}
+  {% assign card_variant = "open" %}
+{% elsif card_kind contains "DEFINITION" or card_kind contains "NOTATION" or card_kind contains "LEMMA" %}
+  {% assign card_variant = "definition" %}
+{% else %}
+  {% assign card_variant = "confirmed" %}
+{% endif %}
+
+<details class="thm-card thm-card--{{ card_variant }}"{% unless include.collapsed == "true" %} open{% endunless %}>
+  <summary class="thm-card__header">
+    <span class="thm-card__heading">
+      <span class="thm-card__kind">{{ card_kind | escape }}</span>
+      <span class="thm-card__title">{{ include.title | escape }}</span>
+    </span>
+    <span class="thm-card__meta">
+      {% if card_status != "" %}
+        <span class="thm-card__status">
+          {% if card_variant == "confirmed" %}
+            <svg class="thm-card__status-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.25 8.5L6.5 11.75L12.75 4.75" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          {% elsif card_variant == "claim" %}
+            <svg class="thm-card__status-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M8 5.2V8.4M8 10.6H8.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          {% elsif card_variant == "open" %}
+            <svg class="thm-card__status-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="5.2" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.4 2.2"/>
+            </svg>
+          {% endif %}
+          <span>{{ card_status | escape }}</span>
+        </span>
+      {% endif %}
+      <svg class="thm-card__chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M4.25 6.25L8 10L11.75 6.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+  </summary>
+
+  <div class="thm-card__content">
+    {% if include.subtitle %}
+      <p class="thm-card__subtitle">{{ include.subtitle | escape }}</p>
+    {% endif %}
+
+    {% if include.statement %}
+      <div class="thm-card__statement">
+        {{ include.statement | strip | markdownify }}
+      </div>
+    {% endif %}
+
+    {% if include.notes %}
+      <div class="thm-card__notes">
+        {{ include.notes | strip | markdownify }}
+      </div>
+    {% endif %}
+
+    {% if include.preamble %}
+      <div class="thm-card__code-section">
+        <div class="thm-card__code-bar">
+          <span class="thm-card__code-label">{{ include.preamble_label | default: "PREAMBLE (LEAN)" | escape }}</span>
+          <button type="button" class="code-copy-btn" aria-label="Copy preamble">Copy</button>
+        </div>
+        <pre class="thm-card__pre"><code class="language-{{ card_lang | escape }}">{{ include.preamble | strip | escape }}</code></pre>
+      </div>
+    {% endif %}
+
+    {% if include.formal_statement %}
+      <div class="thm-card__code-section">
+        <div class="thm-card__code-bar">
+          <span class="thm-card__code-label">{{ include.formal_label | default: "FORMAL STATEMENT (LEAN)" | escape }}</span>
+          <button type="button" class="code-copy-btn" aria-label="Copy formal statement">Copy</button>
+        </div>
+        <pre class="thm-card__pre"><code class="language-{{ card_lang | escape }}">{{ include.formal_statement | strip | escape }}</code></pre>
+      </div>
+    {% endif %}
+
+    {% if include.source %}
+      <div class="thm-card__source">
+        {{ include.source | strip | markdownify }}
+      </div>
+    {% endif %}
+
+    {% if include.tags %}
+      {% assign tag_list = include.tags | split: "," %}
+      <div class="thm-card__tags">
+        {% for tag in tag_list %}
+          {% assign clean_tag = tag | strip %}
+          {% if clean_tag != "" %}
+            <span class="thm-card__tag">{{ clean_tag | escape }}</span>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</details>
