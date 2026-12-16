@@ -248,11 +248,11 @@
     <!-- 01: Statement -->
     <div class="pmap-detail is-active" data-detail="statement">
       {% capture s1 %}
-      Every cell is a lattice point $z = (x, y) \in \mathbb{Z}^2$, with coloring $c : \mathbb{Z}^2 \to \{\text{white}, \text{black}\}$, position $p \in \mathbb{Z}^2$, and heading $d \in \{N, E, S, W\}$. A state $\sigma$ is **on the highway** (`OnHighway σ`) if there exist a diagonal drift $w \in \{(\pm 2, \pm 2)\}$ and a time $K \in \mathbb{N}$ such that:
+Every cell is a lattice point $z = (x, y) \in \mathbb{Z}^2$, with coloring $c : \mathbb{Z}^2 \to \lbrace \text{white}, \text{black} \rbrace$, position $p \in \mathbb{Z}^2$, and heading $d \in \lbrace N, E, S, W \rbrace$. A state $\sigma$ is **on the highway** (`OnHighway σ`) if there exist a diagonal drift $w \in \lbrace (\pm 2, \pm 2) \rbrace$ and a time $K \in \mathbb{N}$ such that:
 
-      $$\forall j \in \mathbb{N}, \quad p_{K + j + 104} = p_{K + j} + w.$$
+$$\forall j \in \mathbb{N}, \quad p_{K + j + 104} = p_{K + j} + w.$$
 
-      `Statement.lean` is 124 lines and imports **nothing**: every other module in the 100-file development, as well as the independent `lake comparator` challenge, targets these exact definitions.
+`Statement.lean` is 124 lines and imports **nothing**: every other module in the 100-file development, as well as the independent `lake comparator` challenge, targets these exact definitions.
       {% endcapture %}
       {% capture l1 %}
 def OnHighway (σ : State) : Prop :=
@@ -281,9 +281,9 @@ def ThreeBlackCells : Prop :=
     <!-- 02: Highway Lemma -->
     <div class="pmap-detail" data-detail="highway-lemma">
       {% capture s2 %}
-      Let $s$ be any state of Langton's ant on $\mathbb{Z}^2$, $P > 0$ a period, $v \in \mathbb{Z}^2$ a displacement vector, and $R \subseteq \mathbb{Z}^2$ a forward-invariant region satisfying $R + v \subseteq R$. Suppose that during the first $P$ steps from $s$, every visited cell lies in $R$, the heading returns to `s.dir` at step $P$, the position shifts by $v$ ($p_P = p_0 + v$), and the coloring inside $R$ shifts by $v$ ($c_P(z + v) = c_0(z)$ for all $z \in R$). Then the orbit repeats with period $P$ and drift $v$ forever:
+Let $s$ be any state of Langton's ant on $\mathbb{Z}^2$, $P > 0$ a period, $v \in \mathbb{Z}^2$ a displacement vector, and $R \subseteq \mathbb{Z}^2$ a forward-invariant region satisfying $R + v \subseteq R$. Suppose that during the first $P$ steps from $s$, every visited cell lies in $R$, the heading returns to `s.dir` at step $P$, the position shifts by $v$ ($p_P = p_0 + v$), and the coloring inside $R$ shifts by $v$ ($c_P(z + v) = c_0(z)$ for all $z \in R$). Then the orbit repeats with period $P$ and drift $v$ forever:
 
-      $$\forall n \in \mathbb{N}, \quad p_{n+P} = p_n + v.$$
+$$\forall n \in \mathbb{N}, \quad p_{n+P} = p_n + v.$$
       {% endcapture %}
       {% capture p2 %}
 import LangtonsAnt.Basic
@@ -306,7 +306,7 @@ theorem LangtonsAnt.highway_lemma (s : State) (P : Nat) (v : Cell) (R : Cell →
          variant="confirmed"
          subtitle="Kernel-checked · 3 standard axioms only · accepted by all 5 paranoid checkers"
          statement=s2
-         notes="Taking $R = \{z : \langle z, v \rangle \ge a\}$ turns eternal periodicity into a finite set-equality check on a single 104-step window."
+         notes="Taking $R = \lbrace z : \langle z, v \rangle \ge a \rbrace$ turns eternal periodicity into a finite set-equality check on a single 104-step window."
          preamble=p2
          formal_statement=l2
          source="File: `proofs/langtons_ant/lean/LangtonsAnt/HighwayLemma.lean#L163-L200`"
@@ -316,9 +316,9 @@ theorem LangtonsAnt.highway_lemma (s : State) (P : Nat) (v : Cell) (R : Cell →
     <!-- 03: Blank Grid -->
     <div class="pmap-detail" data-detail="blank-grid">
       {% capture s3 %}
-      Started on the all-white grid `blank` at $(0, 0)$ facing north, Langton's ant reaches its highway at step $t_0 = 10{,}504$ at $(-26, -2)$ facing north. Checking the half-plane $R = \{(x, y) : x + y \le -25\}$ inside the Lean kernel (`decide +kernel`) verifies the hypotheses of `highway_lemma`, and checking earlier steps proves that $t = 9{,}976$ is the **exact** first step of periodic drift $v = (-2, -2)$:
+Started on the all-white grid `blank` at $(0, 0)$ facing north, Langton's ant reaches its highway at step $t_0 = 10{,}504$ at $(-26, -2)$ facing north. Checking the half-plane $R = \lbrace (x, y) : x + y \le -25 \rbrace$ inside the Lean kernel (`decide +kernel`) verifies the hypotheses of `highway_lemma`, and checking earlier steps proves that $t = 9{,}976$ is the **exact** first step of periodic drift $v = (-2, -2)$:
 
-      $$\forall n \ge 9{,}976, \quad p_{n + 104} = p_n + (-2, -2), \qquad p_{9975 + 104} \neq p_{9975} + (-2, -2).$$
+$$\forall n \ge 9{,}976, \quad p_{n + 104} = p_n + (-2, -2), \qquad p_{9975 + 104} \neq p_{9975} + (-2, -2).$$
       {% endcapture %}
       {% capture p3 %}
 import LangtonsAnt.HighwayLemma
@@ -346,11 +346,11 @@ theorem LangtonsAnt.blank_grid_highway :
     <!-- 04: Insertion Theorem -->
     <div class="pmap-detail" data-detail="insertion">
       {% capture s4 %}
-      Cut the plane across a white gap between two separated parts of a pattern and shift everything beyond the cut by $n$ periods of a periodic road (`stretchN L s n σ`). A **guard** certifies that the unstretched run crosses the cut only in complete periodic blocks of length $P$ carrying the coloring along. Then for **every** $n \in \mathbb{N}$, the stretched run mirrors the unstretched run with $n$ additional periods inserted at each of the $m$ crossings:
+Cut the plane across a white gap between two separated parts of a pattern and shift everything beyond the cut by $n$ periods of a periodic road (`stretchN L s n σ`). A **guard** certifies that the unstretched run crosses the cut only in complete periodic blocks of length $P$ carrying the coloring along. Then for **every** $n \in \mathbb{N}$, the stretched run mirrors the unstretched run with $n$ additional periods inserted at each of the $m$ crossings:
 
-      $$\exists k,\quad \mathrm{run}_k(\sigma) = \tau \;\land\; \mathrm{run}_{k + Pnm}(\mathrm{stretch}_n(\sigma)) = \mathrm{stretch}_n(\tau).$$
+$$\exists k,\quad \mathrm{run}_k(\sigma) = \tau \;\land\; \mathrm{run}_{k + Pnm}(\mathrm{stretch}_n(\sigma)) = \mathrm{stretch}_n(\tau).$$
 
-      `StretchMany.lean` generalizes this to an arbitrary **stack of layers** (`insertionL`), allowing up to three independently movable parts (parallel, perpendicular, or opposing stretches).
+`StretchMany.lean` generalizes this to an arbitrary **stack of layers** (`insertionL`), allowing up to three independently movable parts (parallel, perpendicular, or opposing stretches).
       {% endcapture %}
       {% capture p4 %}
 import LangtonsAnt.Stretch
@@ -384,12 +384,12 @@ theorem LangtonsAnt.insertionL {P : Nat} (hP : 0 < P) {σ : State} {As₀ : List
     <!-- 05: 1 & 2 Black Cells -->
     <div class="pmap-detail" data-detail="one-two-cells">
       {% capture s5 %}
-      By translation and 90° rotational symmetry (`Symmetry.lean`), any starting cell and heading reduce to the ant at the origin facing north. Taking black cells in the order the ant encounters them covers every 1-cell and 2-cell configuration:
+By translation and 90° rotational symmetry (`Symmetry.lean`), any starting cell and heading reduce to the ant at the origin facing north. Taking black cells in the order the ant encounters them covers every 1-cell and 2-cell configuration:
 
-      - **Level 1**: 2,366 near single patterns + 22 far highway families.
-      - **Level 2**: 153,917 guarded families + 4,768,340 single patterns (checked in ~17 minutes).
+- **Level 1**: 2,366 near single patterns + 22 far highway families.
+- **Level 2**: 153,917 guarded families + 4,768,340 single patterns (checked in ~17 minutes).
 
-      For one and two black cells, every family crossed its gaps purely on 104-step highways.
+For one and two black cells, every family crossed its gaps purely on 104-step highways.
       {% endcapture %}
       {% capture p5 %}
 import LangtonsAnt.TwoCells
@@ -423,13 +423,13 @@ theorem LangtonsAnt.two_black_cells (hB : blankCheck = true)
     <!-- 06: 116-Step Lane Obstruction -->
     <div class="pmap-detail" data-detail="no-guard">
       {% capture s6 %}
-      At three black cells, highway-only guards hit a genuine mathematical barrier. Place the three cells
+At three black cells, highway-only guards hit a genuine mathematical barrier. Place the three cells
 
-      $$(-26, 2), \qquad (-28, 0), \qquad (-23, 10)$$
+$$(-26, 2), \qquad (-28, 0), \qquad (-23, 10)$$
 
-      shifted $n$ periods out along the blank-grid highway by $(-2n, -2n)$. The ant rides out on the 104-step highway, hits the cluster, and **returns right along its own trail** in a periodic **116-step lane**, reaching its final north-west highway at step $12{,}294 + 220n$ ($220 = 104 + 116$).
+shifted $n$ periods out along the blank-grid highway by $(-2n, -2n)$. The ant rides out on the 104-step highway, hits the cluster, and **returns right along its own trail** in a periodic **116-step lane**, reaching its final north-west highway at step $12{,}294 + 220n$ ($220 = 104 + 116$).
 
-      Using the Fine–Wilf periodicity theorem on turn words, `NoGuard.lean` proves that **no finite list of 104-step highway guards can ever cover all $n$**.
+Using the Fine–Wilf periodicity theorem on turn words, `NoGuard.lean` proves that **no finite list of 104-step highway guards can ever cover all $n$**.
       {% endcapture %}
       {% capture p6 %}
 import LangtonsAnt.FamiliesLanes
@@ -460,9 +460,9 @@ theorem LangtonsAnt.no_cover_104 (certs : List LaneFamily)
     <!-- 07: Generalized Lane Guards & Modular Splitting -->
     <div class="pmap-detail" data-detail="lane-guards">
       {% capture s7 %}
-      Because `Stretch.lean` and `StretchMany.lean` were formulated for an arbitrary block period $P > 0$ and abstract `Leveling`, the Insertion Theorem generalizes seamlessly to **lane crossings of any length** ($116$, $5212$, …) and to **scaled stretches by $p$ highway periods at a time** (`SDrift` with `Leveling.scaled`).
+Because `Stretch.lean` and `StretchMany.lean` were formulated for an arbitrary block period $P > 0$ and abstract `Leveling`, the Insertion Theorem generalizes seamlessly to **lane crossings of any length** ($116$, $5212$, …) and to **scaled stretches by $p$ highway periods at a time** (`SDrift` with `Leveling.scaled`).
 
-      When a lane shifts the ant by $p$ highway periods per lane cycle ($p = 5, 6, 18, 36, \dots$), the trajectory depends on distance modulo $p$ and one family splits into residue classes — settling all **151,888** non-highway families plus the final **591** multi-parameter lane families (moduli up to 60).
+When a lane shifts the ant by $p$ highway periods per lane cycle ($p = 5, 6, 18, 36, \dots$), the trajectory depends on distance modulo $p$ and one family splits into residue classes — settling all **151,888** non-highway families plus the final **591** multi-parameter lane families (moduli up to 60).
       {% endcapture %}
       {% capture p7 %}
 import LangtonsAnt.Lanes
@@ -496,9 +496,9 @@ theorem LangtonsAnt.far3_reach (K : Nat) :
     <!-- 08: 3-Cell Kernel Reduction -->
     <div class="pmap-detail" data-detail="kernel-reduction">
       {% capture s8 %}
-      Putting the blank-grid base, multi-layer lane insertion, symmetry reduction, and self-generating box covering together yields two pure-kernel theorems: `three_black_cells_t` and `threeBlackCells_of_tasks`. They prove — using **only the 3 standard axioms of Lean** — that if a finite list of self-contained checks returns `true`, then **every** state with at most three black cells ends on the highway.
+Putting the blank-grid base, multi-layer lane insertion, symmetry reduction, and self-generating box covering together yields two pure-kernel theorems: `three_black_cells_t` and `threeBlackCells_of_tasks`. They prove — using **only the 3 standard axioms of Lean** — that if a finite list of self-contained checks returns `true`, then **every** state with at most three black cells ends on the highway.
 
-      Because the Lean checks re-derive their own case lists from the itineraries, **nothing is trusted from the search scripts** that discovered the guards.
+Because the Lean checks re-derive their own case lists from the itineraries, **nothing is trusted from the search scripts** that discovered the guards.
       {% endcapture %}
       {% capture p8 %}
 import LangtonsAnt.ThreeCellsBig
@@ -537,9 +537,9 @@ theorem LangtonsAnt.threeBlackCells_of_tasks (hB : blankCheck = true)
     <!-- 09: Exhaustive Lean Build -->
     <div class="pmap-detail" data-detail="native-build">
       {% capture s9 %}
-      To discharge every hypothesis of `threeBlackCells_of_tasks` without external scripts counting answers, the checks were packaged into **3,616 Lean modules** (2,366 near first cells + 1,250 far box batches) covering **196 million families** and **~7 billion single patterns**.
+To discharge every hypothesis of `threeBlackCells_of_tasks` without external scripts counting answers, the checks were packaged into **3,616 Lean modules** (2,366 near first cells + 1,250 far box batches) covering **196 million families** and **~7 billion single patterns**.
 
-      Compiled on 13 December 2026 across four x86-64 Linux cluster nodes (Lean 4.35.0, **3,360 CPU-hours**; 7,456 tree files SHA-256 matched), each check was evaluated by `native_decide`, producing the hypothesis-free theorem `threeBlackCells : ThreeBlackCells` depending on the 3 standard axioms plus **3,641 `native_decide` axioms**.
+Compiled on 13 December 2026 across four x86-64 Linux cluster nodes (Lean 4.35.0, **3,360 CPU-hours**; 7,456 tree files SHA-256 matched), each check was evaluated by `native_decide`, producing the hypothesis-free theorem `threeBlackCells : ThreeBlackCells` depending on the 3 standard axioms plus **3,641 `native_decide` axioms**.
       {% endcapture %}
       {% capture p9 %}
 import Checks
@@ -569,11 +569,11 @@ theorem LangtonsAnt.threeBlackCells : ThreeBlackCells :=
     <!-- 10: lake comparator Audit -->
     <div class="pmap-detail" data-detail="comparator">
       {% capture s10 %}
-      On 14 December 2026, Lean 4.35.0's independent judge `lake comparator` ran in an unprivileged `bubblewrap` sandbox (no network, isolated exports) against three explicit axiom policies — drawing the **exact trust boundary** of the claim:
+On 14 December 2026, Lean 4.35.0's independent judge `lake comparator` ran in an unprivileged `bubblewrap` sandbox (no network, isolated exports) against three explicit axiom policies — drawing the **exact trust boundary** of the claim:
 
-      1. `comparator_kernel.json` (8 core theorems, **3 standard axioms**): **Accepted** by Lean kernel, paranoid mode, `lean4lean`, `nanoda`, `con-leche`, and `con-ron`.
-      2. `comparator.json` (`threeBlackCells`, **3 standard + 3,641 `native_decide` axioms**): **Accepted** (`Your solution is okay!`) by Lean kernel, paranoid mode, and `nanoda`.
-      3. `comparator_standard.json` (`threeBlackCells`, **3 standard axioms alone**): **Rejected** at the first `native_decide` axiom — confirming those 3,641 computations are the *only* gap outside the kernel.
+1. `comparator_kernel.json` (8 core theorems, **3 standard axioms**): **Accepted** by Lean kernel, paranoid mode, `lean4lean`, `nanoda`, `con-leche`, and `con-ron`.
+2. `comparator.json` (`threeBlackCells`, **3 standard + 3,641 `native_decide` axioms**): **Accepted** (`Your solution is okay!`) by Lean kernel, paranoid mode, and `nanoda`.
+3. `comparator_standard.json` (`threeBlackCells`, **3 standard axioms alone**): **Rejected** at the first `native_decide` axiom — confirming those 3,641 computations are the *only* gap outside the kernel.
       {% endcapture %}
       {% capture p10 %}
 import LangtonsAnt.Statement
@@ -604,10 +604,10 @@ theorem LangtonsAnt.threeBlackCells : ThreeBlackCells := sorry
     <!-- 11: Open Frontier -->
     <div class="pmap-detail" data-detail="open-frontier">
       {% capture s11 %}
-      Two major horizons remain open beyond this milestone map:
+Two major horizons remain open beyond this milestone map:
 
-      1. **Eliminating `native_decide`**: replacing compiled evaluations with pure-kernel reductions / symbolic invariants so that small-$m$ theorems pass `comparator_standard.json` on the 3 standard axioms alone.
-      2. **The full Highway Conjecture (`HighwayConjecture`)**: proving that from *every* finite initial set of black cells — of any cardinality $m \in \mathbb{N}$ — Langton's ant eventually locks onto a 104-step highway.
+1. **Eliminating `native_decide`**: replacing compiled evaluations with pure-kernel reductions / symbolic invariants so that small-$m$ theorems pass `comparator_standard.json` on the 3 standard axioms alone.
+2. **The full Highway Conjecture (`HighwayConjecture`)**: proving that from *every* finite initial set of black cells — of any cardinality $m \in \mathbb{N}$ — Langton's ant eventually locks onto a 104-step highway.
       {% endcapture %}
       {% capture l11 %}
 def HighwayConjecture : Prop :=
