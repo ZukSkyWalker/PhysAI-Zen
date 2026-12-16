@@ -1,0 +1,45 @@
+---
+layout: default
+title: "Proof Map — Langton's Ant (Three Black Cells)"
+permalink: /proof-map/
+wide: true
+---
+
+<article class="post post--map">
+  <header class="post-header">
+    <p class="pmap-eyebrow">INTERACTIVE PROOF BLUEPRINT · LANGTON'S ANT</p>
+    <h1 class="post-title">How We Proved the Three-Black-Cells Claim, Step by Step</h1>
+    <p class="pmap-lead">
+      A dependency map of the 100-file Lean 4 development — from a 124-line zero-import statement,
+      through the 116-step lane obstruction and its repair, to the pure-kernel reduction and
+      <code>lake comparator</code> audit.
+    </p>
+
+    <div class="pmap-stats" aria-label="Proof metrics">
+      <div class="pmap-stat">
+        <span class="pmap-stat__value">100</span>
+        <span class="pmap-stat__label">Lean 4 files · 0 <code>sorry</code></span>
+      </div>
+      <div class="pmap-stat">
+        <span class="pmap-stat__value">8 / 8</span>
+        <span class="pmap-stat__label">Core theorems · 5 paranoid checkers</span>
+      </div>
+      <div class="pmap-stat">
+        <span class="pmap-stat__value">196M + 7B</span>
+        <span class="pmap-stat__label">Families &amp; single patterns checked</span>
+      </div>
+      <div class="pmap-stat">
+        <span class="pmap-stat__value">3,641</span>
+        <span class="pmap-stat__label"><code>native_decide</code> axioms (trust boundary)</span>
+      </div>
+    </div>
+
+    <div class="pmap-header-links">
+      <a class="pmap-back-link" href="{{ '/2026/12/10/langtons-ant/' | relative_url }}">Read the full chapter →</a>
+    </div>
+  </header>
+
+  <div class="post-content">
+    {% include langtons_ant_proof_map.html %}
+  </div>
+</article>

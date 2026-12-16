@@ -25,17 +25,18 @@
 
 <body>
   <header class="site-header">
-    <div class="wrapper site-header-inner">
+    <div class="wrapper{% if page.wide %} wrapper--wide{% endif %} site-header-inner">
       <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
       <nav class="site-nav" aria-label="Primary">
         <a href="{{ '/' | relative_url }}">Home</a>
+        <a href="{{ '/proof-map/' | relative_url }}">Proof Map</a>
         <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
   </header>
 
   <main class="page-content">
-    <div class="wrapper">
+    <div class="wrapper{% if page.wide %} wrapper--wide{% endif %}">
       {{ content }}
     </div>
   </main>

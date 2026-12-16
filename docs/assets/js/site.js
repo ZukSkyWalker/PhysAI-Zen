@@ -254,11 +254,150 @@
     document.head.appendChild(script);
   }
 
+  function initProofMaps() {
+    document.querySelectorAll('[data-proof-map]').forEach(function (root) {
+      var nodeEls = Array.prototype.slice.call(root.querySelectorAll('.pmap-node[data-node]'));
+      var edgeEls = Array.prototype.slice.call(root.querySelectorAll('.pmap-edge[data-from][data-to]'));
+      var detailEls = Array.prototype.slice.call(root.querySelectorAll('.pmap-detail[data-detail]'));
+      if (nodeEls.length === 0) return;
+
+      var order = nodeEls.map(function (el) { return el.getAttribute('data-node'); });
+      var parents = {};
+      var children = {};
+      order.forEach(function (id) { parents[id] = []; children[id] = []; });
+
+      edgeEls.forEach(function (edge) {
+        var u = edge.getAttribute('data-from');
+        var v = edge.getAttribute('data-to');
+        if (children[u]) children[u].push(v);
+        if (parents[v]) parents[v].push(u);
+      });
+
+      var stepEl = root.querySelector('[data-pmap-step]');
+      var chainEl = root.querySelector('[data-pmap-chain]');
+      var prevBtn = root.querySelector('[data-pmap-prev]');
+      var nextBtn = root.querySelector('[data-pmap-next]');
+      var allBtn = root.querySelector('[data-pmap-all]');
+
+      var showAll = false;
+      var activeId = order[0];
+
+      function collectReachable(start, adj) {
+        var seen = {};
+        var queue = [start];
+        seen[start] = true;
+        while (queue.length > 0) {
+          var cur = queue.shift();
+          (adj[cur] || []).forEach(function (nxt) {
+            if (!seen[nxt]) {
+              seen[nxt] = true;
+              queue.push(nxt);
+            }
+          });
+        }
+        return seen;
+      }
+
+      function selectNode(id, updateHash) {
+        if (order.indexOf(id) === -1) id = order[0];
+        activeId = id;
+        var idx = order.indexOf(id);
+
+        var ancestors = collectReachable(id, parents);
+        var descendants = collectReachable(id, children);
+
+        nodeEls.forEach(function (el) {
+          var nid = el.getAttribute('data-node');
+          var isSelected = nid === id;
+          var isRelated = Boolean(ancestors[nid] || descendants[nid]);
+          el.classList.toggle('is-selected', isSelected);
+          el.classList.toggle('is-related', isRelated && !isSelected);
+          el.classList.toggle('is-dimmed', !isRelated);
+          el.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        });
+
+        edgeEls.forEach(function (edge) {
+          var u = edge.getAttribute('data-from');
+          var v = edge.getAttribute('data-to');
+          var onUpstream = Boolean(ancestors[u] && ancestors[v]);
+          var onDownstream = Boolean(descendants[u] && descendants[v]);
+          var isLit = onUpstream || onDownstream;
+          edge.classList.toggle('is-lit', isLit);
+          edge.classList.toggle('is-dimmed', !isLit);
+        });
+
+        detailEls.forEach(function (el) {
+          var did = el.getAttribute('data-detail');
+          el.classList.toggle('is-active', showAll || did === id);
+        });
+
+        if (stepEl) {
+          var num = (idx + 1 < 10 ? '0' : '') + (idx + 1);
+          stepEl.textContent = 'Milestone ' + num + ' / ' + order.length;
+        }
+
+        if (chainEl) {
+          var upCount = Object.keys(ancestors).length - 1;
+          var downCount = Object.keys(descendants).length - 1;
+          chainEl.textContent = upCount + ' upstream · ' + downCount + ' downstream';
+        }
+
+        if (prevBtn) prevBtn.disabled = idx === 0;
+        if (nextBtn) nextBtn.disabled = idx === order.length - 1;
+
+        if (updateHash && window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', '#' + id);
+        }
+      }
+
+      nodeEls.forEach(function (el) {
+        var nid = el.getAttribute('data-node');
+        el.addEventListener('click', function () {
+          selectNode(nid, true);
+        });
+        el.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            selectNode(nid, true);
+          }
+        });
+      });
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () {
+          var idx = order.indexOf(activeId);
+          if (idx > 0) selectNode(order[idx - 1], true);
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          var idx = order.indexOf(activeId);
+          if (idx < order.length - 1) selectNode(order[idx + 1], true);
+        });
+      }
+
+      if (allBtn) {
+        allBtn.addEventListener('click', function () {
+          showAll = !showAll;
+          allBtn.setAttribute('aria-pressed', showAll ? 'true' : 'false');
+          allBtn.textContent = showAll ? 'Show selected only' : 'Show all ' + order.length;
+          allBtn.classList.toggle('is-active', showAll);
+          selectNode(activeId, false);
+        });
+      }
+
+      var initialHash = (window.location.hash || '').replace(/^#/, '');
+      selectNode(order.indexOf(initialHash) !== -1 ? initialHash : order[0], false);
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initMermaidIfPresent();
     renderMath();
     highlightCodeBlocks();
     setupCopyButtons();
     wrapTables();
+    initProofMaps();
   });
 })();
