@@ -539,7 +539,7 @@ theorem LangtonsAnt.threeBlackCells_of_tasks (hB : blankCheck = true)
       {% capture s9 %}
 To discharge every hypothesis of `threeBlackCells_of_tasks` without external scripts counting answers, the checks were packaged into **3,616 Lean modules** (2,366 near first cells + 1,250 far box batches) covering **196 million families** and **~7 billion single patterns**.
 
-Compiled on 13 December 2026 across four x86-64 Linux cluster nodes (Lean 4.35.0, **3,360 CPU-hours**; 7,456 tree files SHA-256 matched), each check was evaluated by `native_decide`, producing the hypothesis-free theorem `threeBlackCells : ThreeBlackCells` depending on the 3 standard axioms plus **3,641 `native_decide` axioms**.
+Compiled on 13 December 2026 (Lean 4.35.0; 7,456 tree files SHA-256 matched), each check was evaluated by `native_decide`, producing the hypothesis-free theorem `threeBlackCells : ThreeBlackCells` depending on the 3 standard axioms plus **3,641 `native_decide` axioms**.
       {% endcapture %}
       {% capture p9 %}
 import Checks
@@ -558,7 +558,7 @@ theorem LangtonsAnt.threeBlackCells : ThreeBlackCells :=
          title="Hypothesis-Free Build via 3,641 Compiled Lean Checks"
          status="Claim · 3,641 native_decide"
          variant="claim"
-         subtitle="Completed 13 Dec 2026 · 3,360 CPU-hours · unrefereed · depends on Lean compiler for the finite checks"
+         subtitle="Completed 13 Dec 2026 · unrefereed · depends on Lean compiler for the finite checks"
          statement=s9
          preamble=p9
          formal_statement=l9
@@ -597,7 +597,7 @@ theorem LangtonsAnt.threeBlackCells : ThreeBlackCells := sorry
          statement=s10
          preamble=p10
          formal_statement=l10
-         source="Files: `Challenge.lean`, `comparator.json`, `comparator_kernel.json`, log: `build_2026-12-14/comparator.txt`"
+         source="Files: `Challenge.lean`, `comparator.json`, `comparator_kernel.json`"
          tags="act-4-audit, lake-comparator, trust-boundary" %}
     </div>
 

@@ -205,7 +205,7 @@ The covering does not need a list of all lanes. It finds the lanes that it needs
 
 The Lean theorem `three_black_cells_t`, which the Lean kernel has checked, says: if a finite list of checks all return true, then every pattern with at most three black cells ends on the highway. The checks make their own list of the cases and test every guard, so they take nothing on trust from the programs of Section 3.4.
 
-Compiled programs ran the checks over 196 million families and seven billion single patterns, in 980 hours of one processor. Every check returned true.
+Compiled programs ran the checks over 196 million families and seven billion single patterns. Every check returned true.
 
 Lean has since run the same checks itself, on other machines. `ThreeBlackCells.lean` has the theorem with no hypothesis, and its build was completed on 13 December 2026. There each check is evaluated by `native_decide`, which runs compiled code and records an axiom, 3,641 in all. This is outside the Lean kernel, as it is in the proofs for one and two black cells.
 
