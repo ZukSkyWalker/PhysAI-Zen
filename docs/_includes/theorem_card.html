@@ -38,7 +38,7 @@ Usage in a Jekyll post (using Liquid capture for multi-line math or Lean code):
 Variants: "confirmed" (emerald), "claim" (amber), "definition" (blue), "open" (slate).
 If `variant` is omitted, it is inferred from `status` (defaulting to "confirmed").
 Pass `collapsed="true"` to render collapsed by default.
-Note: keep lines inside `{% capture %}` unindented (column 0) so Kramdown's `markdownify`
+Note: keep the lines of a `capture` block unindented (column 0) so Kramdown's `markdownify`
 does not treat subsequent paragraphs as 4-space indented code blocks, and use `\lbrace`/`\rbrace`
 inside single `$...$` inline math.
 {% endcomment %}
